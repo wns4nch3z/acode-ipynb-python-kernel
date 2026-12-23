@@ -1,0 +1,51 @@
+{
+  "id": "com.wnsanchez.ipynb_python_kernel",
+  "name": "IPYNB Python Kernel Lite",
+  "version": "0.13.3",
+  "minVersionCode": 1011,
+  "main": "main.js",
+  "readme": "readme.md",
+  "icon": "icon.png",
+  "files": [
+    "worker.mjs",
+    "pyodide/pyodide.mjs",
+    "pyodide/pyodide.asm.mjs",
+    "pyodide/pyodide.asm.wasm",
+    "pyodide/pyodide-lock.json",
+    "pyodide/python_stdlib.zip",
+    "pyodide/numpy-2.4.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/six-1.17.0-py2.py3-none-any.whl",
+    "pyodide/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+    "pyodide/pytz-2026.1.post1-py2.py3-none-any.whl",
+    "pyodide/pandas-3.0.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/contourpy-1.3.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/cycler-0.12.1-py3-none-any.whl",
+    "pyodide/fonttools-4.62.1-py3-none-any.whl",
+    "pyodide/kiwisolver-1.5.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/packaging-26.1-py3-none-any.whl",
+    "pyodide/pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/pyparsing-3.3.2-py3-none-any.whl",
+    "pyodide/matplotlib-3.10.8-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "pyodide/seaborn-0.13.2-py3-none-any.whl",
+    "changelogs.md",
+    "icon.png",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "changelogs": "changelogs.md",
+  "price": 0,
+  "license": "MIT",
+  "keywords": [
+    "ipynb",
+    "jupyter",
+    "python",
+    "pyodide",
+    "kernel",
+    "pandas",
+    "matplotlib"
+  ],
+  "author": {
+    "name": "wnsanchez",
+    "github": "wns4nch3z"
+  },
+  "repository": "https://github.com/wns4nch3z/acode-ipynb-python-kernel"
+}

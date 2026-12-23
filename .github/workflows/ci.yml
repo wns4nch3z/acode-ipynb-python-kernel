@@ -1,0 +1,18 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check
+        run: |
+          node --check plugin/main.js
+          node --check plugin/worker.mjs
+      - name: plugin.json is valid
+        run: python3 -c "import json;json.load(open('plugin/plugin.json'));print('ok')"

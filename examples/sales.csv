@@ -1,0 +1,13 @@
+date,region,product,units,price
+2026-01-05,North,Pen,120,1.5
+2026-01-05,South,Pen,95,1.5
+2026-01-12,North,Notebook,60,3.2
+2026-01-12,South,Notebook,75,3.2
+2026-01-19,East,Chips,210,1.2
+2026-01-19,West,Chips,180,1.2
+2026-01-26,East,Juice,90,2.0
+2026-01-26,North,Juice,70,2.0
+2026-02-02,West,Water,300,0.8
+2026-02-02,South,Coffee,55,3.5
+2026-02-09,East,Cookies,140,2.4
+2026-02-09,North,Cookies,110,2.4

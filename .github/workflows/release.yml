@@ -1,0 +1,68 @@
+name: Build and release
+
+# Runs when you push a tag like v0.13.3 (or publish a Release with a new tag).
+# It downloads the official Pyodide files, checks their SHA-256 sums, builds the plugin zip
+# and attaches it to the GitHub Release. "Run workflow" (manual) only builds and keeps the zip as an artifact.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches plugin.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('plugin/plugin.json'))['version'])")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin.json version $VERSION"; exit 1
+          fi
+
+      - name: Syntax check
+        run: |
+          node --check plugin/main.js
+          node --check plugin/worker.mjs
+
+      - name: Download Pyodide and verify SHA-256 sums
+        run: |
+          ./scripts/fetch-pyodide.sh | tee fetch.log
+          {
+            echo "### Pyodide check"
+            echo '```'
+            tail -n 25 fetch.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the zip
+        run: ./scripts/build-zip.sh
+
+      - name: Keep the zip as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugin-zip
+          path: dist/*
+
+      - name: Attach to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          VERSION="${TAG#v}"
+          NOTES="docs/RELEASE-NOTES-${VERSION}.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip dist/SHA256SUMS-zips.txt --clobber
+          else
+            if [ -f "$NOTES" ]; then
+              gh release create "$TAG" dist/*.zip dist/SHA256SUMS-zips.txt --title "IPYNB Python Kernel Lite $VERSION" --notes-file "$NOTES"
+            else
+              gh release create "$TAG" dist/*.zip dist/SHA256SUMS-zips.txt --title "IPYNB Python Kernel Lite $VERSION" --generate-notes
+            fi
+          fi
