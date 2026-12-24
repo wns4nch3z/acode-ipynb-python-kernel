@@ -1,0 +1,3 @@
+# Extra accepted SHA-256 sums. Same file content, different zip timestamps.
+# Used only when a file cannot be fetched from the Pyodide CDN and comes from PyPI instead.
+4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274  six-1.17.0-py2.py3-none-any.whl

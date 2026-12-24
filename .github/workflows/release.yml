@@ -14,6 +14,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # "bash" here turns on -e and pipefail. Without it, "script | tee" hides the script's failure
+    # (this is how an incomplete zip was once published as if everything was fine).
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -31,17 +36,23 @@ jobs:
           node --check plugin/worker.mjs
 
       - name: Download Pyodide and verify SHA-256 sums
+        run: ./scripts/fetch-pyodide.sh 2>&1 | tee fetch.log
+
+      - name: Show the Pyodide check in the run summary
+        if: always()
         run: |
-          ./scripts/fetch-pyodide.sh | tee fetch.log
           {
             echo "### Pyodide check"
             echo '```'
-            tail -n 25 fetch.log
+            cat fetch.log 2>/dev/null || echo "(the download step did not run)"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build the zip
         run: ./scripts/build-zip.sh
+
+      - name: Check the finished zip (all files present, not empty, right SHA-256)
+        run: python3 -I scripts/verify-pyodide.py --zip "dist/ipynb-python-kernel-lite-$(python3 -c "import json;print(json.load(open('plugin/plugin.json'))['version'])").zip" | tee zipcheck.log
 
       - name: Keep the zip as a build artifact
         uses: actions/upload-artifact@v4

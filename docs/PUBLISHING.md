@@ -9,3 +9,18 @@
    `https://github.com/wns4nch3z/acode-ipynb-python-kernel/releases/latest/download/ipynb-python-kernel-lite.zip`
 
 If the workflow fails at "Download Pyodide", a file does not match the expected sum or the CDN path changed: do not publish until it is explained.
+
+
+## If a published Release turns out to be wrong (re-publishing it)
+
+Example: the first v0.13.3 Release was built without `six` and `seaborn`. The scripts are fixed now, but the Release that already exists still has the broken zip, so replace it:
+
+1. Upload the fixed files (`scripts/`, `.github/workflows/`) to the repo.
+2. On GitHub: **Releases -> v0.13.3 -> Delete** (the trash icon), then delete the tag: **Code -> Tags -> v0.13.3 -> Delete**. (A new Release on an existing tag will not re-run the workflow.)
+3. Create the Release again with a new tag `v0.13.3` and press **Publish release**.
+4. Open **Actions**. In the run summary you must see 19 lines starting with `OK` and the line "All 19 Pyodide files ... match". A red run means do not publish; read the failing step.
+5. Download `ipynb-python-kernel-lite.zip` and run on your computer:
+   ```bash
+   unzip -l ipynb-python-kernel-lite.zip | grep -E "six|seaborn|matplotlib|dateutil|pytz"
+   ```
+   Every line must show a size above 0.
